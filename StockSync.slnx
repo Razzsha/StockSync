@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StockSync.Api/StockSync.Api.csproj" Id="a9629ca6-7461-40ee-b959-aeb8e338c218" />
+  <Project Path="StockSync.Application/StockSync.Application.csproj" Id="7b56fcfd-f6fd-4c9f-acfa-f64f9d93fa30" />
+  <Project Path="StockSync.Domain/StockSync.Domain.csproj" Id="78a4c005-ebd9-4efe-af04-d77c6181bdaa" />
+  <Project Path="StockSync.Infrastructure/StockSync.Infrastructure.csproj" Id="1d9a0b41-2e85-4fe9-b94d-ed30d84f88c4" />
+</Solution>
