@@ -1,0 +1,28 @@
+<div class="page">
+  <nz-card class="box">
+    <h1>StockSync</h1>
+    <p>Sign in to manage your stock</p>
+
+    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+      <nz-form-item>
+        <nz-form-label>Username</nz-form-label>
+        <nz-form-control nzErrorTip="Enter your username">
+          <nz-input-group nzPrefixIcon="user">
+            <input nz-input formControlName="username" autocomplete="username" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Password</nz-form-label>
+        <nz-form-control nzErrorTip="Enter your password">
+          <nz-input-group nzPrefixIcon="lock">
+            <input nz-input type="password" formControlName="password" autocomplete="current-password" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <button nz-button nzType="primary" nzBlock [nzLoading]="loading">Sign in</button>
+    </form>
+  </nz-card>
+</div>

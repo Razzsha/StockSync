@@ -1,0 +1,19 @@
+<nz-table #table [nzData]="data" [nzLoading]="loading" nzSize="middle">
+  <thead>
+    <tr>
+      <th *ngFor="let col of columns">{{ col.title }}</th>
+      <th *ngIf="showActions">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of table.data">
+      <td *ngFor="let col of columns">{{ row[col.key] }}</td>
+      <td *ngIf="showActions">
+        <button nz-button nzType="link" (click)="edit.emit(row)">Edit</button>
+        <button nz-button nzType="link" nzDanger
+          nz-popconfirm nzPopconfirmTitle="Delete this record?"
+          (nzOnConfirm)="remove.emit(row)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

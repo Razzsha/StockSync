@@ -1,0 +1,17 @@
+<nz-layout class="shell">
+  <nz-sider nzBreakpoint="lg" [nzCollapsedWidth]="0">
+    <div class="brand">StockSync</div>
+    <ul nz-menu nzTheme="dark" nzMode="inline">
+      <li nz-menu-item routerLink="/dashboard" routerLinkActive="ant-menu-item-selected">Dashboard</li>
+    </ul>
+  </nz-sider>
+  <nz-layout>
+    <nz-header class="header">
+      <span>{{ auth.username }}</span>
+      <button nz-button (click)="auth.logout()">Log out</button>
+    </nz-header>
+    <nz-content class="content">
+      <router-outlet></router-outlet>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
