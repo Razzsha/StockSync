@@ -17,18 +17,30 @@ export class AuthService {
     return this.api.post<LoginResponse>('auth/login', data);
   }
 
-  saveSession(res: LoginResponse): void {
-    localStorage.setItem('token', res.token);
-    localStorage.setItem('username', res.username);
-    localStorage.setItem('role', res.role);
+  // Remember me keeps the session after the browser closes
+  saveSession(res: LoginResponse, remember: boolean): void {
+    this.clearSession();
+    const store = remember ? localStorage : sessionStorage;
+    store.setItem('token', res.token);
+    store.setItem('username', res.username);
+    store.setItem('role', res.role);
   }
 
   get token(): string | null {
-    return localStorage.getItem('token');
+    return this.read('token');
   }
 
   get username(): string {
-    return localStorage.getItem('username') ?? '';
+    return this.read('username') ?? '';
+  }
+
+  private read(key: string): string | null {
+    return sessionStorage.getItem(key) ?? localStorage.getItem(key);
+  }
+
+  private clearSession(): void {
+    localStorage.clear();
+    sessionStorage.clear();
   }
 
   isLoggedIn(): boolean {
@@ -42,7 +54,7 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.clear();
+    this.clearSession();
     this.router.navigate(['/login']);
   }
 }

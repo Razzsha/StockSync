@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ConformationService } from '../../services/conformation.service';
 
 export interface TableColumn {
   key: string;
@@ -17,4 +18,10 @@ export class DataTableComponent {
   @Input() showActions = true;
   @Output() edit = new EventEmitter<any>();
   @Output() remove = new EventEmitter<any>();
+
+  constructor(private confirm: ConformationService) {}
+
+  onDelete(row: any): void {
+    this.confirm.deleteConfirm(() => this.remove.emit(row));
+  }
 }

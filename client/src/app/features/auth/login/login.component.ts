@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NzMessageService } from 'ng-zorro-antd/message';
 import { AuthService } from '../../../core/services/auth.service';
+import { AlertifyService } from '../../../shared/services/alertify.service';
 
 @Component({
   selector: 'app-login',
@@ -11,17 +11,24 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class LoginComponent {
   loading = false;
+  showPassword = false;
+  features = ['Secure Authentication', 'Real-time Analytics', 'Seamless Integration'];
   form = this.fb.nonNullable.group({
     username: ['', Validators.required],
-    password: ['', Validators.required]
+    password: ['', Validators.required],
+    remember: [false]
   });
 
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
     private router: Router,
-    private message: NzMessageService
+    private alert: AlertifyService
   ) {}
+
+  contactAdmin(): void {
+    this.alert.showInfo('Please contact your system administrator.');
+  }
 
   submit(): void {
     if (this.form.invalid) {
@@ -33,14 +40,15 @@ export class LoginComponent {
     }
 
     this.loading = true;
-    this.auth.login(this.form.getRawValue()).subscribe({
+    const { username, password, remember } = this.form.getRawValue();
+    this.auth.login({ username, password }).subscribe({
       next: res => {
-        this.auth.saveSession(res);
+        this.auth.saveSession(res, remember);
         this.router.navigate(['/dashboard']);
       },
       error: err => {
         this.loading = false;
-        this.message.error(err.status === 401
+        this.alert.showError(err.status === 401
           ? 'Wrong username or password'
           : 'Cannot reach the server. Check that the API is running.');
       }

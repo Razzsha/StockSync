@@ -10,9 +10,7 @@
       <td *ngFor="let col of columns">{{ row[col.key] }}</td>
       <td *ngIf="showActions">
         <button nz-button nzType="link" (click)="edit.emit(row)">Edit</button>
-        <button nz-button nzType="link" nzDanger
-          nz-popconfirm nzPopconfirmTitle="Delete this record?"
-          (nzOnConfirm)="remove.emit(row)">Delete</button>
+        <button nz-button nzType="link" nzDanger (click)="onDelete(row)">Delete</button>
       </td>
     </tr>
   </tbody>

@@ -1,28 +1,61 @@
 <div class="page">
-  <nz-card class="box">
-    <h1>StockSync</h1>
-    <p>Sign in to manage your stock</p>
+  <div class="card">
+    <section class="intro">
+      <div class="logo"><span nz-icon nzType="rocket"></span></div>
+      <h1>Business Management System</h1>
+      <p>Empowering your business decisions with intelligent solutions</p>
+      <ul>
+        <li *ngFor="let item of features">
+          <span class="tick"><span nz-icon nzType="check"></span></span>{{ item }}
+        </li>
+      </ul>
+    </section>
 
-    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
-      <nz-form-item>
-        <nz-form-label>Username</nz-form-label>
-        <nz-form-control nzErrorTip="Enter your username">
-          <nz-input-group nzPrefixIcon="user">
-            <input nz-input formControlName="username" autocomplete="username" />
-          </nz-input-group>
-        </nz-form-control>
-      </nz-form-item>
+    <section class="signin">
+      <h2>Welcome Back</h2>
+      <p class="hint">Please enter your credentials to continue</p>
 
-      <nz-form-item>
-        <nz-form-label>Password</nz-form-label>
-        <nz-form-control nzErrorTip="Enter your password">
-          <nz-input-group nzPrefixIcon="lock">
-            <input nz-input type="password" formControlName="password" autocomplete="current-password" />
-          </nz-input-group>
-        </nz-form-control>
-      </nz-form-item>
+      <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+        <nz-form-item>
+          <nz-form-label [nzNoColon]="true">Username or Email</nz-form-label>
+          <nz-form-control nzErrorTip="Enter your username">
+            <nz-input-group class="field" nzPrefixIcon="user">
+              <input nz-input formControlName="username" autocomplete="username"
+                placeholder="Enter your username or email" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
 
-      <button nz-button nzType="primary" nzBlock [nzLoading]="loading">Sign in</button>
-    </form>
-  </nz-card>
+        <nz-form-item>
+          <nz-form-label [nzNoColon]="true">Password</nz-form-label>
+          <nz-form-control nzErrorTip="Enter your password">
+            <nz-input-group class="field" nzPrefixIcon="lock" [nzSuffix]="eye">
+              <input nz-input formControlName="password" autocomplete="current-password"
+                [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password" />
+            </nz-input-group>
+            <ng-template #eye>
+              <button type="button" class="eye" (click)="showPassword = !showPassword"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                <span nz-icon [nzType]="showPassword ? 'eye-invisible' : 'eye'"></span>
+              </button>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div class="row">
+          <label nz-checkbox formControlName="remember">Remember me</label>
+          <button type="button" class="link" (click)="contactAdmin()">Forgot Password?</button>
+        </div>
+
+        <button nz-button nzBlock class="submit" [nzLoading]="loading" [disabled]="form.invalid">
+          Sign In
+        </button>
+      </form>
+
+      <p class="help">
+        Don't have an account?
+        <button type="button" class="link" (click)="contactAdmin()">Contact Administrator</button>
+      </p>
+    </section>
+  </div>
 </div>
